@@ -1,38 +1,38 @@
-# Kampüs Etkinlikleri — Sprint 6 + Vize
+# Kampüs Etkinlikleri
 
 Utku Erdoğan · 2311012074
 
-   **Canlı adres (Vercel):** https://utkuerdogan-frontend.vercel.app <!-- deploy sonrası güncelle -->
+Aynı repoda iki ayrı program:
 
-## Kurulum
+| Klasör | Ne | Adres |
+| --- | --- | --- |
+| [`backend/`](backend/README.md) | Node + Express + MongoDB REST API (JWT ile giriş) | http://localhost:3000 |
+| [`frontend/`](frontend/README.md) | React + Vite arayüzü (Axios ile API'ye bağlı) | http://localhost:5173 |
+
+## Temiz klonda çalıştırma
+
+İki terminal gerekir; biri kapalıysa hiçbir şey çalışmaz.
 
 ```bash
+# Terminal 1 — backend
+cd backend
 npm install
-npm run dev     # geliştirme sunucusu
-npm run build   # tsc + üretim derlemesi
+cp .env.example .env     # MONGODB_URI, JWT_SECRET, STUDENT_NO, CORS_ORIGIN'i doldur
+npm run seed
+npm run dev
+
+# Terminal 2 — frontend
+cd frontend
+npm install
+cp .env.example .env     # VITE_API_BASE_URL=http://localhost:3000
+npm run dev
 ```
 
-## Route listesi
+Windows'ta `cp` yerine `copy` kullanın.
 
-| Adres | Sayfa |
-| --- | --- |
-| `/` | HomePage |
-| `/events` | EventsPage |
-| `/events/:id` | EventDetailPage |
-| `/login` | LoginPage |
-| `/register` | RegisterPage |
-| `/forgot-password` | ForgotPasswordPage |
-| `/admin` | AdminPage |
-| `/admin/new` | AddEventPage |
-| `/admin/:id/edit` | EditEventPage |
-| `*` | NotFoundPage |
+`.env` dosyaları repoya girmez; her klasörde değişken adlarını gösteren `.env.example` vardır.
 
-## Özellikler
-
-- React Router ile 10 adres, `Link`/`NavLink` ile gezinme
-- `EventsContext`: liste + `addEvent`, `updateEvent`, `deleteEvent`
-- Controlled form ve saf `validateEvent` fonksiyonu
-- Yönetim sayfasında ekle, güncelle, onaylı sil
-- Arama ve kategori filtresi
-- Giriş, kayıt, şifremi unuttum formları (doğrulama; gerçek giriş Sprint 10'da)
-- Mobil görünümde tablo kartlara dönüşür
+| Dosya | Değişken | Örnek |
+| --- | --- | --- |
+| `frontend/.env` | `VITE_API_BASE_URL` | `http://localhost:3000` |
+| `backend/.env` | `CORS_ORIGIN` | `http://localhost:5173` |

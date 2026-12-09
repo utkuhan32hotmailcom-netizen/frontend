@@ -1,4 +1,4 @@
-# Kampüs Etkinlikleri — Backend (Sprint 10)
+# Kampüs Etkinlikleri — Backend (Sprint 11)
 
 Utku Erdoğan · 2311012074
 
@@ -16,7 +16,9 @@ npm run seed             # 1 seed kullanıcısı + 6 örnek etkinlik (her çalı
 npm run dev              # http://localhost:3000
 ```
 
-`.env` GitHub'a gönderilmez; gerçek bağlantı adresi (şifre) ve `JWT_SECRET` sadece orada durur. `JWT_SECRET` ya da `JWT_EXPIRES_IN` yoksa sunucu açılmaz; kodda yedek secret yoktur.
+`.env` GitHub'a gönderilmez; gerçek bağlantı adresi (şifre) ve `JWT_SECRET` sadece orada durur. `JWT_SECRET`, `JWT_EXPIRES_IN` ya da `CORS_ORIGIN` yoksa sunucu açılmaz; kodda yedek değer yoktur.
+
+**CORS (Sprint 11):** `app.js` içinde `cors({ origin: process.env.CORS_ORIGIN })`. Tarayıcı yalnızca bu adresten gelen isteklere izin verir; başka bir siteden gelen istek konsolda "blocked by CORS policy" hatası alır. Adres harfi harfine eşleşmeli: `http://localhost:5173` ile `http://127.0.0.1:5173` farklıdır. Postman ve Newman tarayıcı olmadığı için CORS'tan etkilenmez.
 
 Rastgele bir secret üretmek için:
 
@@ -32,6 +34,7 @@ node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
 | `MONGODB_URI` | MongoDB bağlantı adresi (Atlas: `mongodb+srv://...mongodb.net/kampus`) |
 | `JWT_SECRET` | Token'ları imzalayan gizli anahtar (uzun, rastgele) |
 | `JWT_EXPIRES_IN` | Token'ın geçerlilik süresi (`1h` = 1 saat) |
+| `CORS_ORIGIN` | Tarayıcıdan istek atmasına izin verilen tek adres: frontend (`http://localhost:5173`, sonunda `/` yok) |
 
 ## REST sözleşmesi
 

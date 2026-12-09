@@ -6,7 +6,10 @@ import eventRoutes from "./routes/event-routes.js";
 const app = express();
 
 // Middleware: her istek route'a gelmeden önce bunlardan geçer.
-app.use(cors());
+// CORS: tarayıcı yalnızca kendi frontend adresimizden gelen isteklere izin verir.
+// Adres .env'den gelir ve harfi harfine eşleşmeli (sonunda / yok, port doğru).
+// Postman ve Newman tarayıcı değildir; CORS onları etkilemez.
+app.use(cors({ origin: process.env.CORS_ORIGIN }));
 app.use(express.json()); // body -> req.body
 
 // Sunucu ayakta mı? Öğrenci numarası .env'den okunur.
